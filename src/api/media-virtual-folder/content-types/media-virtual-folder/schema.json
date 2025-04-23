@@ -1,0 +1,38 @@
+{
+  "kind": "collectionType",
+  "collectionName": "media_virtual_folders",
+  "info": {
+    "singularName": "media-virtual-folder",
+    "pluralName": "media-virtual-folders",
+    "displayName": "Media Virtual Folder",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "parent": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::media-virtual-folder.media-virtual-folder"
+    },
+    "children": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::media-virtual-folder.media-virtual-folder"
+    },
+    "media_files": {
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ],
+      "type": "media",
+      "multiple": true
+    }
+  }
+}
