@@ -17,6 +17,12 @@
     "slug": {
       "type": "uid",
       "targetField": "name"
+    },
+    "news_articles": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::news-article.news-article",
+      "inversedBy": "tags"
     }
   }
 }

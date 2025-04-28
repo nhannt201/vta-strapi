@@ -41,8 +41,9 @@
     },
     "tags": {
       "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::tag.tag"
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "news_articles"
     },
     "category": {
       "type": "relation",
@@ -58,6 +59,14 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "plugin::users-permissions.user"
+    },
+    "hideAuthor": {
+      "type": "boolean",
+      "default": false
+    },
+    "hideImage": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

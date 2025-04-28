@@ -12,8 +12,6 @@ cd vta-strapi
 
 2. Cài đặt các dependencies:
 ```
-npm install
-# hoặc
 yarn install
 ```
 
@@ -23,13 +21,6 @@ yarn install
 
 2. Tạo file `.env` tại thư mục gốc dự án và cấu hình các biến môi trường sau:
 ```
-HOST=0.0.0.0
-PORT=1337
-APP_KEYS=mật-khẩu-ngẫu-nhiên-1,mật-khẩu-ngẫu-nhiên-2
-API_TOKEN_SALT=mật-khẩu-ngẫu-nhiên
-ADMIN_JWT_SECRET=mật-khẩu-ngẫu-nhiên
-JWT_SECRET=mật-khẩu-ngẫu-nhiên
-
 # Cấu hình Database
 DATABASE_CLIENT=mysql
 DATABASE_HOST=localhost
@@ -49,8 +40,6 @@ DATABASE_SSL=false
 Khởi động ứng dụng Strapi với chế độ tự động tải lại (autoReload). [Tìm hiểu thêm](https://docs.strapi.io/dev-docs/cli#strapi-develop)
 
 ```
-npm run develop
-# hoặc
 yarn develop
 ```
 
@@ -59,8 +48,6 @@ yarn develop
 Khởi động ứng dụng Strapi mà không có chế độ tự động tải lại. [Tìm hiểu thêm](https://docs.strapi.io/dev-docs/cli#strapi-start)
 
 ```
-npm run start
-# hoặc
 yarn start
 ```
 
@@ -69,8 +56,6 @@ yarn start
 Xây dựng bảng điều khiển quản trị. [Tìm hiểu thêm](https://docs.strapi.io/dev-docs/cli#strapi-build)
 
 ```
-npm run build
-# hoặc
 yarn build
 ```
 
@@ -104,13 +89,13 @@ Strapi mặc định có 2 vai trò: 'Authenticated' và 'Public'. Để thêm c
 1. **Admin**: Cấp toàn quyền trên tất cả các chức năng (đánh dấu tất cả các hộp kiểm)
 
 2. **Editor**:
-   - Content-Type Builder: Chỉ quyền đọc
-   - Collection Types và Single Types: Quyền create, read, update (không có quyền delete)
+   - Content-Type Builder: Toàn quyền chỉnh sửa, không có quyền của Admin, cấu hình trang và quản lý user.
+   - Collection Types và Single Types: Quyền create, read, update, delete.
    - Media Library: Toàn quyền
 
 3. **Collaborator**:
-   - Collection Types và Single Types: Chỉ quyền read và create (draft)
-   - Media Library: Quyền upload và read
+   - Collection Types và Single Types: Chỉ quyền read với danh mục, quyền tạo với thẻ, và bài viết chỉ được xem và sửa các bài viết do mình tạo.
+   - Media Library: Quyền upload và read, update, không có quyền xóa.
 
 ### Thiết lập vai trò mặc định cho người dùng mới
 
