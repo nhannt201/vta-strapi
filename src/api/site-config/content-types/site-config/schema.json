@@ -1,0 +1,23 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_configs",
+  "info": {
+    "singularName": "site-config",
+    "pluralName": "site-configs",
+    "displayName": "Site Configuration",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "robots": {
+      "type": "richtext",
+      "required": true
+    },
+    "seoConfig": {
+      "type": "json",
+      "required": true
+    }
+  }
+}
