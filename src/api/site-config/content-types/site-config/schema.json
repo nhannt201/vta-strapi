@@ -18,6 +18,13 @@
     "seoConfig": {
       "type": "json",
       "required": true
+    },
+    "thumbnail": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false
     }
   }
 }
