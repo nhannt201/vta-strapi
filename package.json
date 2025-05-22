@@ -12,7 +12,14 @@
     "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
-    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "docker:prod": "docker-compose up -d",
+    "docker:prod:build": "docker-compose build",
+    "docker:prod:stop": "docker-compose down",
+    "docker:prod:logs": "docker-compose logs -f strapi",
+    "docker:tag": "docker tag vta-strapi:latest nhannt201/vta-strapi:latest",
+    "docker:push": "docker push nhannt201/vta-strapi:latest",
+    "docker:deploy": "yarn docker:prod:build && yarn docker:tag && yarn docker:push"
   },
   "dependencies": {
     "@strapi/plugin-cloud": "5.12.5",

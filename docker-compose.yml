@@ -1,0 +1,31 @@
+services:
+  strapi:
+    container_name: vta-strapi
+    build: .
+    image: vta-strapi:latest
+    restart: unless-stopped
+    env_file: .env.production
+    # Sử dụng network_mode host để truy cập MySQL trên host machine (VPS)
+    network_mode: "host"
+    # environment:
+    #   DATABASE_CLIENT: ${DATABASE_CLIENT}    # Khi sử dụng network_mode: "host", dùng localhost để kết nối MySQL
+    #   DATABASE_HOST: "localhost"
+    #   DATABASE_PORT: ${DATABASE_PORT}
+    #   DATABASE_NAME: ${DATABASE_NAME}
+    #   DATABASE_USERNAME: ${DATABASE_USERNAME}
+    #   DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+    #   JWT_SECRET: ${JWT_SECRET}
+    #   ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET}
+    #   APP_KEYS: ${APP_KEYS}
+    #   NODE_ENV: production
+    volumes:
+      - ./config:/opt/app/config
+      - ./src:/opt/app/src
+      - ./package.json:/opt/app/package.json
+      - ./yarn.lock:/opt/app/yarn.lock
+      - ./.env.production:/opt/app/.env
+      - ./public/uploads:/opt/app/public/uploads  # Thay đổi để sử dụng thư mục cục bộ
+    # Khi sử dụng network_mode: "host", không cần mapping port
+    # ports được comment để tránh lỗi
+    # ports:
+    #  - "1337:1337"

@@ -80,8 +80,13 @@ $RECYCLE.BIN/
 ssl
 .idea
 nbproject
+# Giữ lại cấu trúc thư mục uploads nhưng không commit file
 public/uploads/*
 !public/uploads/.gitkeep
+# Giữ lại các thư mục con trong uploads để duy trì cấu trúc
+!public/uploads/*/
+public/uploads/*/*/*
+!public/uploads/*/.gitkeep
 .tsbuildinfo
 .eslintcache
 
@@ -122,6 +127,8 @@ coverage
 ############################
 
 .env
+.env.*
+!.env-example
 license.txt
 exports
 .strapi
@@ -129,3 +136,9 @@ dist
 build
 .strapi-updater.json
 .strapi-cloud.json
+
+############################
+# Docker
+############################
+
+docker-volumes
