@@ -29,6 +29,9 @@
     },
     "contactConfig": {
       "type": "json"
+    },
+    "footerConfig": {
+      "type": "json"
     }
   }
 }
