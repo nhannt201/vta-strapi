@@ -10,12 +10,10 @@ services:
     ports:
       - "127.0.0.1:1337:1337" 
     volumes:
-      - ./config:/opt/app/config
-      - ./src:/opt/app/src
-      - ./package.json:/opt/app/package.json
-      - ./yarn.lock:/opt/app/yarn.lock
-      - ./.env.production:/opt/app/.env
+      # Chỉ mount thư mục uploads để giữ dữ liệu upload persist
       - /var/www/vta-strapi/public/uploads:/opt/app/public/uploads
+    # Tự động chown folder uploads trước khi khởi chạy
+    entrypoint: ["sh", "-c", "chown -R node:node /opt/app/public/uploads && yarn start"]
     networks:
       - vta-app-internal
 
