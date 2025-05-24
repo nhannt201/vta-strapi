@@ -22,7 +22,7 @@
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::news-article.news-article",
-      "inversedBy": "tags"
+      "mappedBy": "tags"
     }
   }
 }

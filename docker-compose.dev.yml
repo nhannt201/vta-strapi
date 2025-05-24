@@ -1,0 +1,28 @@
+services:
+  mysql-dev:
+    image: mysql:latest
+    container_name: vta-strapi-mysql-dev
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: vta_strapi_dev
+      MYSQL_USER: strapi_dev
+      MYSQL_PASSWORD: strapi123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_dev_data:/var/lib/mysql
+      - ./database/init:/docker-entrypoint-initdb.d    
+    command:
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --sql-mode=STRICT_TRANS_TABLES,NO_ZERO_DATE,NO_ZERO_IN_DATE,ERROR_FOR_DIVISION_BY_ZERO
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot123"]
+      timeout: 5s
+      retries: 6
+      interval: 5s
+      start_period: 10s
+
+volumes:
+  mysql_dev_data:
