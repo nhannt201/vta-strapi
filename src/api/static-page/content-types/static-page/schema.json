@@ -18,6 +18,32 @@
       "type": "json"
     },
     "privacyPolicyThumbnail": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    },
+    "termsThumbnail": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "flightPage": {
+      "type": "json"
+    },
+    "newsPage": {
+      "type": "json"
+    },
+    "searchPage": {
+      "type": "json"
+    },
+    "flightPageThumbnail": {
       "allowedTypes": [
         "images",
         "files"
@@ -25,7 +51,15 @@
       "type": "media",
       "multiple": false
     },
-    "termsThumbnail": {
+    "newsPageThumbnail": {
+      "allowedTypes": [
+        "images",
+        "files"
+      ],
+      "type": "media",
+      "multiple": false
+    },
+    "searchPageThumbnail": {
       "allowedTypes": [
         "images"
       ],

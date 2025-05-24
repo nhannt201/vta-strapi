@@ -389,6 +389,7 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    isVisible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -511,6 +512,7 @@ export interface ApiSiteConfigSiteConfig extends Struct.SingleTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     footerConfig: Schema.Attribute.JSON;
+    headerConfig: Schema.Attribute.JSON;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -542,15 +544,21 @@ export interface ApiStaticPageStaticPage extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    flightPage: Schema.Attribute.JSON;
+    flightPageThumbnail: Schema.Attribute.Media<'images' | 'files'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::static-page.static-page'
     > &
       Schema.Attribute.Private;
+    newsPage: Schema.Attribute.JSON;
+    newsPageThumbnail: Schema.Attribute.Media<'images' | 'files'>;
     privacyPolicy: Schema.Attribute.JSON;
     privacyPolicyThumbnail: Schema.Attribute.Media<'images' | 'files'>;
     publishedAt: Schema.Attribute.DateTime;
+    searchPage: Schema.Attribute.JSON;
+    searchPageThumbnail: Schema.Attribute.Media<'images'>;
     terms: Schema.Attribute.JSON;
     termsThumbnail: Schema.Attribute.Media<'images'>;
     updatedAt: Schema.Attribute.DateTime;

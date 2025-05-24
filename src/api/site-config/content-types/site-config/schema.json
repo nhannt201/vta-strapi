@@ -32,6 +32,9 @@
     },
     "footerConfig": {
       "type": "json"
+    },
+    "headerConfig": {
+      "type": "json"
     }
   }
 }

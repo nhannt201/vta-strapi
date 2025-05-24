@@ -24,6 +24,10 @@
     "color": {
       "type": "string",
       "unique": true
+    },
+    "isVisible": {
+      "type": "boolean",
+      "default": true
     }
   }
 }
