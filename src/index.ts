@@ -536,48 +536,6 @@ Disallow: /*.json$`;
 
       console.log("✅ Hoàn thành kiểm tra và tạo default roles!");
 
-      // Check and create default admin user for users-permissions
-      console.log("🚀 Checking and creating default admin user for users-permissions...");
-
-      // Find existing admin user
-      const existingAdmin = await strapi
-        .documents('plugin::users-permissions.user')
-        .findFirst({
-          filters: { email: 'admin@gmail.com' }
-        });
-
-      if (!existingAdmin) {
-        // Find admin role
-        const adminRole = await strapi
-          .documents('plugin::users-permissions.role')
-          .findFirst({
-            filters: { name: 'admin' }
-          });
-        
-        if (adminRole) {
-          // Create admin user using document service
-          await strapi
-            .documents('plugin::users-permissions.user')
-            .create({
-              data: {
-                username: 'admin',
-                email: 'admin@gmail.com',
-                password: 'admin@123',
-                confirmed: true,
-                blocked: false,
-                role: adminRole.documentId, // Use documentId instead of id in v5
-              }
-            });
-          console.log('✅ Đã tạo người dùng admin mặc định cho users-permissions (admin@gmail.com / admin@123)');
-        } else {
-          console.log('⚠️ Không tìm thấy role "admin", bỏ qua tạo user admin cho users-permissions');
-        }
-      } else {
-        console.log('ℹ️ Người dùng admin cho users-permissions đã tồn tại, bỏ qua tạo mới.');
-      }
-
-      console.log("✅ Hoàn thành kiểm tra và tạo default admin user cho users-permissions!");
-
       // Check and create default super admin user for Strapi admin panel
       console.log("🚀 Checking and creating default super admin user for Strapi admin panel...");
 

@@ -546,6 +546,8 @@ export interface ApiStaticPageStaticPage extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     flightPage: Schema.Attribute.JSON;
     flightPageThumbnail: Schema.Attribute.Media<'images' | 'files'>;
+    heroImage: Schema.Attribute.Media<'images'>;
+    homePage: Schema.Attribute.JSON;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
