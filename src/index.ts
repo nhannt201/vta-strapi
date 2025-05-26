@@ -46,7 +46,7 @@ Allow: /
 User-agent: *
 Disallow: /admin/
 Disallow: /api/
-Disallow: /uploads/
+Disallow: /images/
 Disallow: /*.json$`;
 
         // Create default site configuration
@@ -72,7 +72,7 @@ Disallow: /*.json$`;
                 phone: "+84 24 3946 1234",
                 email: "hanoi@vietnamtickets.vn",
                 hours: "Thứ 2 - Chủ nhật: 8:00 - 22:00",
-                image: "/uploads/default-office.jpg",
+                image: "https://picsum.photos/484/192?random=1",
                 mapUrl: "https://maps.google.com/?q=17+Duy+Tan+Cau+Giay+Ha+Noi",
               },
               {
@@ -83,7 +83,7 @@ Disallow: /*.json$`;
                 phone: "+84 28 3822 5678",
                 email: "hcm@vietnamtickets.vn",
                 hours: "Thứ 2 - Chủ nhật: 8:00 - 22:00",
-                image: "/uploads/default-office-hcm.jpg",
+                image: "https://picsum.photos/484/192?random=2",
                 mapUrl:
                   "https://maps.google.com/?q=Bitexco+Financial+Tower+Ho+Chi+Minh",
               },
