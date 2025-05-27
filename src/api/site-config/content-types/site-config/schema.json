@@ -35,6 +35,9 @@
     },
     "headerConfig": {
       "type": "json"
+    },
+    "analyticsConfig": {
+      "type": "json"
     }
   }
 }

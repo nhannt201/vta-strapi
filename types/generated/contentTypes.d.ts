@@ -507,6 +507,7 @@ export interface ApiSiteConfigSiteConfig extends Struct.SingleTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    analyticsConfig: Schema.Attribute.JSON;
     contactConfig: Schema.Attribute.JSON;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
